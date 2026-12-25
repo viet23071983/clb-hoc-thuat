@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Câu Lạc Bộ Học Thuật — Tri Thức & Sáng Tạo</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121a33;
+      --surface-2: #182344;
+      --text: #eef2ff;
+      --muted: #a5b4fc;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 16, 32, 0.8);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.3px; display: flex; gap: 8px; align-items: center; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 20px; font-size: 0.95rem; color: #cbd5e1; }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* Hero */
+    .hero { padding: 72px 0 48px; }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14); color: var(--accent);
+      font-size: 0.85rem; font-weight: 600; margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.15; margin-bottom: 16px; }
+    .hero p { max-width: 640px; color: #cbd5e1; font-size: 1.05rem; margin-bottom: 28px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      padding: 12px 20px; border-radius: 10px; font-weight: 600; border: 1px solid transparent;
+      cursor: pointer; font-size: 0.95rem;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #061024; }
+    .btn-ghost { border-color: var(--border); background: var(--surface); color: var(--text); }
+
+    /* Sections */
+    section { padding: 52px 0; }
+    h2 { font-size: 1.6rem; margin-bottom: 10px; }
+    .section-sub { color: #94a3b8; margin-bottom: 24px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px;
+    }
+    .card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .card p { color: #cbd5e1; font-size: 0.92rem; }
+
+    /* Filter & Events */
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .chip {
+      padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: #cbd5e1; cursor: pointer; font-size: 0.88rem;
+    }
+    .chip.active { background: var(--accent); color: #061024; border-color: var(--accent); font-weight: 600; }
+    .tag {
+      display: inline-block; font-size: 0.78rem; padding: 2px 8px; border-radius: 6px;
+      background: var(--surface-2); color: var(--muted); margin-bottom: 10px;
+    }
+
+    /* Form */
+    form {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px; background: var(--surface); padding: 24px; border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    input, select {
+      width: 100%; padding: 11px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    }
+    .full { grid-column: 1 / -1; }
+    .msg { margin-top: 10px; color: #4ade80; font-size: 0.92rem; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0;
+      color: #94a3b8; font-size: 0.9rem; text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#"><span>/</span> CLB Học Thuật</a>
+      <nav class="nav-links">
+        <a href="#tracks">Mảng nghiên cứu</a>
+        <a href="#events">Sự kiện</a>
+        <a href="#join">Đăng ký</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="badge">Mùa tuyển thành viên mới</div>
+        <h1>Nghiên cứu thực chất, tranh biện sắc bén, đi cùng nhau.</h1>
+        <p>
+          Câu lạc bộ Học Thuật là nơi sinh viên rèn tư duy phản biện, đọc paper, làm seminar
+          và công bố dự án nghiên cứu liên ngành.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#join">Đăng ký tham gia</a>
+          <a class="btn btn-ghost" href="#events">Xem lịch sinh hoạt</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="tracks">
+      <div class="container">
+        <h2>Mảng hoạt động chính</h2>
+        <p class="section-sub">Chọn hướng phù hợp để bắt đầu hoặc tham gia nhiều nhóm cùng lúc.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Reading Group & Paper</h3>
+            <p>Tổng hợp luận điểm, phản biện phương pháp và viết tóm tắt tiếng Việt mỗi tuần.</p>
+          </div>
+          <div class="card">
+            <h3>Workshop & Công cụ</h3>
+            <p>Thực hành LaTeX, quản lý tài liệu, phân tích dữ liệu và trình bày poster khoa học.</p>
+          </div>
+          <div class="card">
+            <h3>Cuộc thi & Nghiên cứu</h3>
+            <p>Ghép nhóm mentor–mentee, chuẩn bị bài báo sinh viên và thuyết trình thử.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="events">
+      <div class="container">
+        <h2>Sự kiện & Seminar</h2>
+        <p class="section-sub">Lọc nhanh theo chủ đề hoạt động.</p>
+        <div class="filters" id="filters">
+          <button class="chip active" data-filter="all">Tất cả</button>
+          <button class="chip" data-filter="seminar">Seminar</button>
+          <button class="chip" data-filter="workshop">Workshop</button>
+          <button class="chip" data-filter="competition">Cuộc thi</button>
+        </div>
+        <div class="grid-3" id="eventList"></div>
+      </div>
+    </section>
+
+    <section id="join">
+      <div class="container">
+        <h2>Đăng ký thành viên</h2>
+        <p class="section-sub">Bản demo lưu tạm trên trình duyệt; bạn có thể nối với Google Forms hoặc Formspree.</p>
+        <form id="joinForm">
+          <input type="text" id="name" placeholder="Họ và tên" required />
+          <input type="email" id="email" placeholder="Email sinh viên" required />
+          <select id="track">
+            <option value="Reading Group">Reading Group & Paper</option>
+            <option value="Workshop">Workshop & Công cụ</option>
+            <option value="Nghiên cứu">Cuộc thi & Nghiên cứu</option>
+          </select>
+          <button class="btn btn-primary full" type="submit">Gửi đăng ký</button>
+        </form>
+        <div class="msg" id="formMsg"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Câu Lạc Bộ Học Thuật · Sẵn sàng xuất bản qua GitHub Pages
+    </div>
+  </footer>
+
+  <script>
+    const events = [
+      { title: "Đọc hiểu bài báo khoa học trong 45 phút", type: "seminar", meta: "Thứ 5 · 19:30 · Phòng A204" },
+      { title: "Soạn báo cáo & slide đẹp với LaTeX/Markdown", type: "workshop", meta: "Chủ Nhật · 09:00 · Online" },
+      { title: "Pitching ý tưởng nghiên cứu sinh viên", type: "competition", meta: "Cuối tháng · Hội trường B" }
+    ];
+
+    const listEl = document.getElementById("eventList");
+    const labelMap = { seminar: "Seminar", workshop: "Workshop", competition: "Cuộc thi" };
+
+    function renderEvents(filter) {
+      const items = filter === "all" ? events : events.filter(e => e.type === filter);
+      listEl.innerHTML = items.map(e => `
+        <article class="card">
+          <span class="tag">${labelMap[e.type]}</span>
+          <h3>${e.title}</h3>
+          <p>${e.meta}</p>
+        </article>
+      `).join("");
+    }
+    renderEvents("all");
+
+    document.getElementById("filters").addEventListener("click", (ev) => {
+      const btn = ev.target.closest(".chip");
+      if (!btn) return;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      renderEvents(btn.dataset.filter);
+    });
+
+    document.getElementById("joinForm").addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const track = document.getElementById("track").value;
+      document.getElementById("formMsg").textContent =
+        `Đã ghi nhận đăng ký demo cho ${name} (mảng: ${track}).`;
+      ev.target.reset();
+    });
+  </script>
+</body>
+</html>
